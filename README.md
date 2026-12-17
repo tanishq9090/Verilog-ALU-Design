@@ -100,3 +100,11 @@ run -all
 
 **Tanishq Kumar**
 BTech Electronics Engineering (IoT), J.C. Bose University of Science and Technology, YMCA, Faridabad
+
+## Full Screenshots
+
+![Waveform (full screenshot)](images/waveform-full.png)
+
+![ALU code (full screenshot)](images/alu-code-full.png)
+
+![Testbench code (full screenshot)](images/testbench-code-full.png)
