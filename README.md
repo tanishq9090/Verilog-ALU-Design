@@ -74,7 +74,6 @@ run -all
 - **Language:** Verilog HDL
 - **Simulation:** ModelSim
 - **Waveform viewing:** ModelSim / GTKWave
-- **Synthesis/FPGA flow:** Xilinx Vivado
 
 ## Author
 
