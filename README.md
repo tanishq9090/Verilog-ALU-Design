@@ -44,7 +44,7 @@ module alu(A, B, Op, alu_out);
 
 ## Verification
 
-The design was simulated and verified in **ModelSim**. The testbench (`ALU_tb.v`, module `TB`) instantiates the ALU and applies every opcode one at a time with `A = 16'd25` and `B = 16'd10`, holding each stimulus for 10 time units. Results are printed with `$monitor` and can also be inspected on the ModelSim waveform.
+The design was simulated and verified in **ModelSim**. The testbench (`ALU_tb.v`, module `TB`) instantiates the ALU and applies every opcode one at a time with `A = 16'd25` and `B = 16'd10`, holding each stimulus for 10 time units so the result of each operation can be inspected on the ModelSim waveform.
 
 Expected results:
 
