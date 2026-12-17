@@ -40,6 +40,7 @@ module alu(A, B, Op, alu_out);
 |------|-------------|
 | `ALU.v` | RTL design of the 16-bit ALU |
 | `ALU_tb.v` | Testbench that exercises all 8 opcodes |
+| `images/` | ModelSim screenshots — waveform, design code and testbench code |
 | `README.md` | This file |
 
 ## Verification
@@ -58,6 +59,26 @@ Expected results:
 | `101` | ~25 | 65510 |
 | `110` | ~10 | 65525 |
 | `111` | Zero | 0 |
+
+## Simulation Screenshots
+
+### Waveform — ModelSim
+
+![ALU waveform in ModelSim](images/waveform.png)
+
+This is the ModelSim waveform from the simulation run. Inputs `A = 25` and `B = 10` are held constant while the opcode `Op` steps through all 8 values (0 to 7), changing every 10 time units. The output `alu_out` responds with **0, 35, 15, 8, 27, 65510, 65525, 0** — exactly the expected results for Zero, Addition (25 + 10), Subtraction (25 − 10), AND, OR, NOT A, NOT B and Zero. Every operation is verified correct on the waveform.
+
+### ALU Design Code
+
+![ALU design code in ModelSim](images/alu-code.png)
+
+This shows the ALU RTL code (`ALU.v`) in the ModelSim editor. The module `alu` takes two 16-bit inputs `A` and `B`, a 3-bit opcode `Op`, and produces the 16-bit output `alu_out`. Inside a combinational `always @(*)` block, a `case (Op)` statement selects which operation to perform — addition, subtraction, AND, OR, NOT A or NOT B — and the `default` branch drives the output to zero so the design stays latch-free.
+
+### Testbench Code
+
+![Testbench code in ModelSim](images/testbench-code.png)
+
+This shows the testbench (`ALU_tb.v`). The module `TB` instantiates the ALU as `a1` and, inside an `initial` block, applies each opcode one at a time with `A = 16'd25` and `B = 16'd10`. A `#10` delay after every test case keeps each operation separate on the waveform, so the result of every opcode can be checked individually.
 
 ## How to Simulate (ModelSim)
 
